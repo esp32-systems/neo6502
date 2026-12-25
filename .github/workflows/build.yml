@@ -57,8 +57,8 @@ jobs:
           cmake --build sdl -j4 && cmake --install sdl
       - name: Build
         run: CMAKE_PREFIX_PATH="$HOME/sdl" make -C source/neo emulator
-      - name: Test the parts that need no ROMs
-        run: make -C source/components/wd1793/test test
+      - name: Test BASIC and the API
+        run: LD_LIBRARY_PATH="$HOME/sdl/lib" python3 source/tests/basic/run_tests.py
       - name: Put it together
         run: |
           mkdir -p out && cp build/neo LICENSE NOTICE documents/*.md out/
@@ -75,7 +75,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Tools
-        run: sudo apt-get update -q && sudo apt-get install -qy gcc-mingw-w64-x86-64
+        run: sudo apt-get update -q && sudo apt-get install -qy g++-mingw-w64-x86-64
       - name: Build
         run: |
           make -C source/neo windows
@@ -90,12 +90,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with: { name: neo-windows, path: neo }
-      - name: It runs, and asks for its ROMs
+      - name: It runs
         shell: bash
         run: |
           cd neo && ./neo.exe --help
-          mkdir card && ./neo.exe -storage card -headless -frames 5 >log.txt 2>&1 && exit 1
-          cat log.txt && grep "ROMs are needed" log.txt
+          mkdir card && ./neo.exe -storage card -headless -speed 0 -frames 300 -type 'open output 1,"hello.txt":print #1,"yes":close 1\n' >log.txt 2>&1 || true
+          cat log.txt && grep yes card/hello.txt
 
   board:
     runs-on: ubuntu-24.04
@@ -132,5 +132,5 @@ jobs:
           mv neo-windows neo && zip -qr neo-windows.zip neo
           (cd neo-board && zip -q ../neo-board.zip *)
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
-            --notes "The ROMs aren't included : see roms.md. The board : esptool write-flash 0 neo-board.bin, as install.md says" \
+            --notes "Everything it needs is in it. The board : esptool write-flash 0 neo-board.bin, as install.md says" \
             neo-linux/neo-linux.tar.gz neo-windows.zip neo-board.zip neo-board/*

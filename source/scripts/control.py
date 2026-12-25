@@ -232,10 +232,10 @@ class Storage:
 #
 # *******************************************************************************************
 
-FRAME_RATE = 1750000 / (312 * 112)                                                # 50.08 frames a second
+FRAME_RATE = 60
 
-JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"fire":16 }
-REGISTERS = [ "A","B","X","Y","U","S","DP","CC","PC" ]
+JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"a":16,"b":32,"x":64,"y":128 }
+REGISTERS = [ "A","X","Y","S","P","PC" ]
 
 #
 #       Keys, by name, as their USB codes. SHIFT, CTRL, ALT and WIN are bits of a byte.
@@ -273,7 +273,7 @@ def TypeText(link,text):
     for at in range(0,len(text),200):
         part = text[at:at + 200]
         link.Command("TYPE",Hex(part.encode("latin-1")))
-        time.sleep((len(part) * 7 + part.count("\n") * 13) / FRAME_RATE + 0.2)
+        time.sleep(len(part) * 2 / FRAME_RATE + 0.2)
 
 def WaitFrames(link,timeout):                                                   # Until RUN's frames are done
     end = time.time() + timeout
@@ -446,31 +446,27 @@ def Main():
   rm <file> ...                 delete files, or empty directories
   mv <old> <new>                rename a file
   mkdir <dir>                   make a directory
-  roms [local dir]              put the ROMs in /roms/neo6502 (from build/roms/neo6502)
 
-  reset [128 | 256 | 512 | 768] turn it off and on, perhaps with that much memory (K)
-  resetkey                      press the reset button
+  reset                         turn it off and on
+  load <file>                   turn it off and on, and run a program (.neo or .bas) on the storage
   sound                         what was played in the last 10ms
-  disk [drive] [name | -]       what is in the drives (0 to 3), or change it
-  joy <0 | 1> <moves>   ...  move a gamepad : up down left right fire, one after another. Those
-                                joined with + go together (left+fire)
+  joy <0-3> <moves> ...         move a gamepad : up down left right a b x y, one after another. Those
+                                joined with + go together (left+a)
   mouse <across> <down> [n]     move it (decimal) ; buttons are 1 left, 2 right, 4 middle
   pause / resume                stop and start it
   run <frames>                  run that many frames, then pause
   profile [core] [lines]        where the board's time goes, by function or line, over 2 seconds
-  turbo [n]                     the CPUs' (0 or 1)
+  turbo [n]                     the CPU's (0 or 1)
   speed [n]                     show or set the speed : 1-16 times, 0 flat out
   status                        paused or not, and the frame count
   network                       its state, and its address
 
-  regs [reg=value ...]          show both CPUs' registers, or change the main one's (A B X Y U S DP CC PC)
-  peek <address> [count]        show memory, as the main CPU sees it
+  regs [reg=value ...]          show the CPU's registers, or change them (A X Y S P PC)
+  peek <address> [count]        show memory
   poke <address> <byte> ...     change memory
   type <text>                   type it ; \\n is ENTER
   key <keys> ...                press keys, one after another. Those joined with + go
                                 together (ctrl+shift+a) ; scroll is the debugger's
-  load <local> [address] [go]   put a program from the PC in memory, where its first two bytes
-                                say (or as it is, at an address), and start it there
 
   shot [local]                  save the display, as a PNG file (default shot.png)
   bench [seconds]               run flat out for a time (default 10) : its speed
@@ -527,37 +523,20 @@ def Run(link,words,args):
     elif command == "mv":
         Need(words,2,2,"mv <old> <new>")
         storage.Rename(words[0],words[1])
-    elif command == "roms":
-        Need(words,0,1,"roms [local dir]")
-        source = words[0] if words else os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/neo6502")
-        if not os.path.isdir(source) or not os.listdir(source): raise ControlError("There are none in {0} : see documents/roms.md".format(source))
-        for name in ("/roms","/roms/neo6502"):
-            if (name.split("/")[-1],True) not in [ (n,d) for n,d,_ in storage.List(name.rsplit("/",1)[0] or "/") ]: storage.MakeDirectory(name)
-        for name in sorted(os.listdir(source)):
-            data = open(os.path.join(source,name),"rb").read()
-            storage.WriteAll("/roms/neo6502/" + name,data,Progress(name,len(data)))
-            print("/roms/neo6502/{0} : {1} bytes".format(name,len(data)))
     elif command == "mkdir":
         Need(words,1,1,"mkdir <dir>")
         storage.MakeDirectory(words[0])
     elif command == "reset":
-        Need(words,0,1,"reset [128 | 256 | 512 | 768]")
-        if words and words[0] not in ("128","256","512","768"): raise ControlError("reset [128 | 256 | 512 | 768]")
-        link.Command("RESET",*words)
-    elif command == "resetkey":
-        Need(words,0,0,"resetkey")
-        link.Command("RESETKEY")
-    elif command == "disk":
-        Need(words,0,2,"disk [drive] [name | -]")
-        if words and words[0] not in ("0","1","2","3"): raise ControlError("The drives are 0 to 3")
-        for drive in words[0] if words else "0123":
-            name = link.Command("DISK",drive,*[ Name(w) for w in words[1:] ],timeout = 60)
-            print("{0} : {1}".format(drive,bytes.fromhex(name).decode("utf-8") or "nothing"))
+        Need(words,0,0,"reset")
+        link.Command("RESET")
+    elif command == "load":
+        Need(words,1,1,"load <file>")
+        link.Command("LOAD",Name(words[0]))
     elif command == "joy":
-        Need(words,2,99,"joy <0 | 1> <moves>   ...")
+        Need(words,2,99,"joy <0-3> <moves> ...")
         for move in words[1:]:
             names = move.lower().split("+")
-            if words[0] not in ("0","1") or any(n not in JOYSTICK for n in names): raise ControlError("joy <0 | 1> <" + " ".join(JOYSTICK) + ">")
+            if words[0] not in ("0","1","2","3") or any(n not in JOYSTICK for n in names): raise ControlError("joy <0-3> <" + " ".join(JOYSTICK) + ">")
             link.Command("JOYSTICK",words[0],"{0:X}".format(sum(JOYSTICK[n] for n in names)))
             time.sleep(0.15)
             link.Command("JOYSTICK",words[0],"0")
@@ -604,8 +583,7 @@ def Run(link,words,args):
                 raise ControlError("usage : regs [reg=value ...]")
             reg,value = setting.split("=",1)
             link.Command("SETREG",reg.upper(),"{0:X}".format(Number(value)))
-        for n,cpu in enumerate(("Main","DMA ")):
-            print(cpu," ".join("{0}={1}".format(r,v) for r,v in zip(REGISTERS,link.Command("REGS",n).split())))
+        print(" ".join("{0}={1}".format(r,v) for r,v in zip(REGISTERS,link.Command("REGS").split())))
     elif command == "peek":
         Need(words,1,2,"peek <address> [count]")
         address = Number(words[0])
@@ -621,20 +599,6 @@ def Run(link,words,args):
         for keys in words:
             PressKeys(link,keys,0.08)
             time.sleep(0.04)
-    elif command == "load":
-        go = len(words) > 1 and words[-1] == "go"
-        if go:
-            words.pop()
-        Need(words,1,2,"load <local> [address] [go]")
-        data = open(words[0],"rb").read()
-        if len(words) > 1:
-            address = Number(words[1])
-        else:
-            address,data = data[0] | (data[1] << 8),data[2:]
-        WriteMemory(link,address,data)
-        if go:
-            link.Command("SETREG","PC","{0:X}".format(address))
-        print("${0:04X}-${1:04X}".format(address,address + len(data) - 1))
     elif command == "shot":
         Need(words,0,1,"shot [local]")
         local = words[0] if words else "shot.png"

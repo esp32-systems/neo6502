@@ -1,0 +1,54 @@
+# Using it
+
+It runs programs for Olimex's Neo6502, without having one. A Neo6502 is a 65C02, and a Raspberry Pi Pico that does everything else when the 65C02 asks it to (its API). This has the same API, from the same code, so its BASIC, C, Pascal and assembler programs work. What it hasn't got is the pins : see `limits.md`.
+
+## On a PC
+
+```
+make -C source/neo emulator
+build/neo -load game.neo
+```
+
+It needs a C and C++ compiler, CMake and SDL3. `build/neo --help` lists the options.
+
+| | |
+| --- | --- |
+| `-load <file>` | A program from the PC : a `.neo` file, or BASIC's |
+| `-run <path>` | One on the storage |
+| `-keyboard <country>` | `us`, `gb`, `ch`, `de`, `fi`, `fr`, `it` or `sw` |
+| `-turbo` | The CPU as fast as it will go |
+| `-speed <n>` | Times real speed, 1 to 16. 0 is flat out |
+| `-type <text>` | Type it when BASIC is ready. `\n` is Enter |
+| `-frames <n>` `-screenshot <file>` `-dump <file>` | Run for so long, then save the picture, or the memory |
+| `-samples <file>` | Save the sound, instead of playing it |
+| `-debug` | Start in the debugger |
+| `-storage <dir>` `-headless` `-control [port]` | Where the "SD card" is, no window, and `control.py` |
+
+## Its files
+
+A Neo6502 has a USB key. Here it is the directory `/neo6502` on the board's SD card, or the PC's storage, which is the directory that it was started in. A program can't see or change anything outside it.
+
+In BASIC, `cat` lists them, `load "name.bas"` and `run` run one, and `save "name.bas"` keeps one. The Neo6502's own documents, at http://www.neo6502.com, have the rest.
+
+`.bsc` files are BASIC as text, and must be made into `.bas` with the Neo6502's `makebasic.zip` first.
+
+## Keys
+
+It is a PC's keyboard, so all of them are where they are. These are the emulator's own :
+
+| | |
+| --- | --- |
+| Print Screen | The menu |
+| Scroll Lock | The debugger |
+| Ctrl-F12 | Turbo |
+| Ctrl-Escape | Restart, as if it was turned off and on |
+
+Escape stops a BASIC program. The number pad is the numbers. The mouse is the Neo's mouse, and up to four gamepads are its gamepads.
+
+## The menu
+
+- **Run a program** restarts it with a `.neo` or `.bas` file, and makes the file's directory the current one, so that it finds the rest of its files.
+- **Keyboard** is its country, from the next restart.
+- **CPU** : "Turbo" gives the 65C02 all the time there is, about 31MHz on the board. The clock, the sound and the frames stay as they were.
+
+What you choose is kept in `neo6502.cfg`, beside its files.
