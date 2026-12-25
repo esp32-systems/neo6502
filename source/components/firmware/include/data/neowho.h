@@ -1,0 +1,1 @@
+static const char *whoList = "\nThanks to : Bill Auger,Wojciech Bocianski,Chris Garrett,David Given,Pete Gollan,Rien Matthijse,Andy McCall,Paul Robson,Oliver Schmidt,Sascha Schneider,Veselin Sladkov,Tsvetan Usunov\n\n";
