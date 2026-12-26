@@ -1,6 +1,6 @@
 # Changes, newest first
 
-## 26th December 2026 : since version 1.0
+## 26th December 2026 : version 1.1
 
 - **The Neo6502's games and examples are here**, in `examples`, and in the releases.
 - **The board's green LED flashes while something loads.**
