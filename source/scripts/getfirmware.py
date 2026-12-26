@@ -12,6 +12,8 @@
 #
 #       python3 getfirmware.py <directory of neo6502-firmware>
 #
+#       Its serial link is left out, as control.py does what it did.
+#
 #       It must have been built, as some of what is copied (include/data) is made by building it. Nothing in it is
 #       changed. hardware.h there is this project's own, and is kept.
 #
@@ -24,6 +26,6 @@ target = os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","component
 hardware = open(os.path.join(target,"include","hardware.h")).read()
 for part,source in (("src",os.path.join("sources","interface")),("include","include")):
     shutil.rmtree(os.path.join(target,part))
-    shutil.copytree(os.path.join(common,source),os.path.join(target,part),ignore = shutil.ignore_patterns(".gitkeep"))
+    shutil.copytree(os.path.join(common,source),os.path.join(target,part),ignore = shutil.ignore_patterns(".gitkeep","serialmanager.cpp"))
 open(os.path.join(target,"include","hardware.h"),"w").write(hardware)
 print("Copied. Any function that is new and isn't found belongs in components/neo/src/neo_firmware.cpp")

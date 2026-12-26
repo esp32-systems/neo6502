@@ -2,7 +2,7 @@
 
 | Source | |
 | --- | --- |
-| The Neo6502 firmware, github.com/paulscottrobson/neo6502-firmware, commit a0bc7c9 | All of `components/firmware`, unchanged, MIT. Its BASIC and kernel are there as they were built. Also `source/tests/basic` |
+| The Neo6502 firmware, github.com/paulscottrobson/neo6502-firmware, commit a0bc7c9 | All of `components/firmware`, unchanged but for its serial link, which is left out, MIT. Its BASIC and kernel are there as they were built. Also `source/tests/basic` |
 
 ## Code from the owner's other projects
 

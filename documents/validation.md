@@ -50,5 +50,5 @@ At full speed, 60 frames a second.
 
 26th December 2026.
 
-- **The serial port**, on the PC (`python3 source/tests/serial.py`) : right. The firmware's link takes 3000 bytes as `nxmit` sends them, refuses a damaged packet, and saves a file. Then BASIC sends, and receives.
-- **On the board, with nothing connected to it** : pins 7 to 10 go high and low as outputs, the I2C lines are held high as inputs, pin 8 gives an analogue level, a search finds no I2C devices and takes a third of a second, and SPI sends and receives 200 bytes. No real device, nor `nxmit` itself, has been tried.
+- **The serial port**, on the PC (`python3 source/tests/serial.py`) : right. A BASIC program sends, and receives.
+- **On the board, with nothing connected to it** : pins 7 to 10 go high and low as outputs, the I2C lines are held high as inputs, pin 8 gives an analogue level, a search finds no I2C devices and takes a third of a second, and SPI sends and receives 200 bytes. No real device has been tried.

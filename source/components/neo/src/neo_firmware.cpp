@@ -143,6 +143,7 @@ void FDBWrite(uint8_t c) {
 //
 static int received = -1;
 bool SERInitialise(void) { return true; }
+void SERCheckDataAvailable(void) { CONWriteString("Use control.py.\r"); }          // The link that nxmit uses is left out.
 void SERSetSerialFormat(uint32_t baudRate,uint32_t protocol) { PINSetSerial(baudRate); }
 bool SERIsByteAvailable(void) {
     if (received < 0) received = COMUartRead();

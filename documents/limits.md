@@ -2,6 +2,7 @@
 
 ## What it hasn't got
 
+- **The firmware's serial link**, which `nxmit` sends programs to. `control.py` puts files on it, and does more. A program can still use the serial port.
 - **The pins** are only on the board. On a PC a program that uses I2C or SPI is told that it failed, which BASIC calls "Hardware Error", and inputs are 0.
 - Of the pins that can be analogue inputs on a Neo6502, only 8 can be on the board. The others read 0.
 - **The 65C02's bus**. It is a program here, so nothing can be connected to it.
