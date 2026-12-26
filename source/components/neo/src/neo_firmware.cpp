@@ -139,11 +139,11 @@ void FDBWrite(uint8_t c) {
 }
 
 //
-//      The serial port is UEXT's, on the board. The other pins aren't there.
+//      The serial port, and the UEXT's other pins (neo_pins.c).
 //
 static int received = -1;
 bool SERInitialise(void) { return true; }
-void SERSetSerialFormat(uint32_t baudRate,uint32_t protocol) { COMUartSetup(baudRate,8,0); }
+void SERSetSerialFormat(uint32_t baudRate,uint32_t protocol) { PINSetSerial(baudRate); }
 bool SERIsByteAvailable(void) {
     if (received < 0) received = COMUartRead();
     if (received < 0) NEOWait();
@@ -152,16 +152,21 @@ bool SERIsByteAvailable(void) {
 uint8_t SERReadByte(void) { const uint8_t c = received;received = -1;return c; }
 void SERWriteByte(uint8_t b) { for (int i = 0;i < 100 && !COMUartWrite(b);i++) COMWait(1); }
 
-int UEXTSetGPIODirection(int gpio,int pinType) { return 1; }
-int UEXTSetGPIO(int gpio,bool isOn) { return 1; }
-int UEXTGetGPIO(int gpio,bool *pIsHigh) { *pIsHigh = false;return 1; }
-int UEXTGetGPIOAnalogue(int gpio,uint16_t *pLevel) { *pLevel = 0;return 1; }
-int UEXTI2CInitialise(void) { return 1; }
-int UEXTI2CReadBlock(uint8_t device,uint8_t *data,size_t size) { return 1; }
-int UEXTI2CWriteBlock(uint8_t device,uint8_t *data,size_t size) { return 1; }
-int UEXTSPIInitialise(void) { return 1; }
-int UEXTSPIReadBlock(uint8_t *data,size_t size) { return 1; }
-int UEXTSPIWriteBlock(uint8_t *data,size_t size) { return 1; }
+//
+//      0 is good, and 1 bad.
+//
+int UEXTSetGPIODirection(int gpio,int pinType) {
+    return PINSetDirection(gpio,(pinType == UEXT_OUTPUT) ? PIN_OUTPUT : (pinType == UEXT_ANALOGUE) ? PIN_ANALOGUE : PIN_INPUT) ? 0 : 1;
+}
+int UEXTSetGPIO(int gpio,bool isOn) { return PINWrite(gpio,isOn) ? 0 : 1; }
+int UEXTGetGPIO(int gpio,bool *pIsHigh) { *pIsHigh = PINRead(gpio);return 0; }
+int UEXTGetGPIOAnalogue(int gpio,uint16_t *pLevel) { *pLevel = PINReadAnalogue(gpio);return 0; }
+int UEXTI2CInitialise(void) { return 0; }                                           // (When it is first used)
+int UEXTI2CReadBlock(uint8_t device,uint8_t *data,size_t size) { return PINReadI2C(device,data,size) ? 0 : 1; }
+int UEXTI2CWriteBlock(uint8_t device,uint8_t *data,size_t size) { return PINWriteI2C(device,data,size) ? 0 : 1; }
+int UEXTSPIInitialise(void) { return 0; }
+int UEXTSPIReadBlock(uint8_t *data,size_t size) { return PINReadSPI(data,size) ? 0 : 1; }
+int UEXTSPIWriteBlock(uint8_t *data,size_t size) { return PINWriteSPI(data,size) ? 0 : 1; }
 
 // *******************************************************************************************
 //

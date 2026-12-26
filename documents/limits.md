@@ -2,9 +2,9 @@
 
 ## What it hasn't got
 
-- **The pins** : GPIO, analogue inputs, I2C and SPI. A program that uses one is told that it failed, which BASIC calls "Hardware Error".
+- **The pins** are only on the board. On a PC a program that uses I2C or SPI is told that it failed, which BASIC calls "Hardware Error", and inputs are 0.
+- Of the pins that can be analogue inputs on a Neo6502, only 8 can be on the board. The others read 0.
 - **The 65C02's bus**. It is a program here, so nothing can be connected to it.
-- On the PC, the serial port. On the board it is UEXT's, but it hasn't been tried with anything connected.
 
 ## What differs
 

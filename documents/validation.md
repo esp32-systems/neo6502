@@ -15,7 +15,7 @@ All 51 of the BASIC programs in the Neo6502's `examples` and its emulator's stor
 | Asteroids, Atic Atac, Breakout, Frogger, Galaxians, Invaders, Number Grab | They start. They weren't played |
 | The balls, cube, tiles, sprites, blitter and graphics demonstrations | Right |
 | `clockspeed` | 6.23MHz |
-| `clock`, `i2cblock`, `nunchuck` | "Hardware Error", as there is no I2C |
+| `clock`, `i2cblock`, `nunchuck` | "Hardware Error" on a PC, as there is no I2C |
 | `mixedassembler` | A syntax error at the same place as on the Neo6502's own emulator |
 | `assembler` | Stops, as it needs graphics that it doesn't load |
 
@@ -45,3 +45,10 @@ At full speed, 60 frames a second.
 | Atic Atac, and the balls | 21% |
 | Galaxians | 20% |
 | Turbo | 31MHz, five times as fast |
+
+## The UEXT connector
+
+26th December 2026.
+
+- **The serial port**, on the PC (`python3 source/tests/serial.py`) : right. The firmware's link takes 3000 bytes as `nxmit` sends them, refuses a damaged packet, and saves a file. Then BASIC sends, and receives.
+- **On the board, with nothing connected to it** : pins 7 to 10 go high and low as outputs, the I2C lines are held high as inputs, pin 8 gives an analogue level, a search finds no I2C devices and takes a third of a second, and SPI sends and receives 200 bytes. No real device, nor `nxmit` itself, has been tried.

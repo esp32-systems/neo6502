@@ -2,6 +2,5 @@
 
 Outstanding work only. A thing is taken out when it is done.
 
-- I2C and SPI on the board's UEXT connector.
-- Try the serial port, with something connected, and the Neo6502's `nxmit`.
+- Try something real on the board's UEXT connector : an I2C device, an SPI one, and `nxmit`.
 - Programs in C and Pascal, and others that people have made.

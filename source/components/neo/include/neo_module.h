@@ -85,6 +85,17 @@ uint8_t KEYGetJoystick(int n);
 void KEYSetJoysticks(int count);                                                    // How many are there
 int KEYGetJoysticks(void);
 enum { JOY_LEFT = 1,JOY_RIGHT = 2,JOY_UP = 4,JOY_DOWN = 8,JOY_A = 16,JOY_B = 32,JOY_X = 64,JOY_Y = 128 };
+//      neo_pins.c : UEXT's, by the Neo6502's GPIO numbers. What there isn't fails.
+typedef enum { PIN_INPUT,PIN_OUTPUT,PIN_ANALOGUE } PINTYPE;
+bool PINSetDirection(int gpio,PINTYPE type);
+bool PINWrite(int gpio,bool isHigh);
+bool PINRead(int gpio);
+int PINReadAnalogue(int gpio);                                                      // 0 to 4095, for 3.3V
+bool PINReadI2C(uint8_t device,uint8_t *data,int size);
+bool PINWriteI2C(uint8_t device,const uint8_t *data,int size);
+bool PINReadSPI(uint8_t *data,int size);
+bool PINWriteSPI(const uint8_t *data,int size);
+void PINSetSerial(int baud);
 //      neo_firmware.cpp : what the firmware's C++ is asked to do
 void FWReset(void);
 void FWCommand(void);                                                               // What is at NEO_API

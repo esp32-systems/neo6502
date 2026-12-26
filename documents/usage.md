@@ -51,6 +51,12 @@ It is a PC's keyboard, so all of them are where they are. These are the emulator
 
 Escape stops a BASIC program. The number pad is the numbers. The mouse is the Neo's mouse, and up to four gamepads are its gamepads.
 
+## The UEXT connector
+
+**On the board** it is wired as the Neo6502's is, at 3.3V : 1 is 3.3V, 2 ground, 3 and 4 the serial port (sends, receives), 5 and 6 I2C (clock, data), 7 to 10 SPI (in, out, clock, select). Each can be an input or output instead, by its number, as on a Neo6502. Only pin 8 can be an analogue input.
+
+**On a PC** only the serial port is there : start it with `-uart`, and connect to port 6511 on the same computer.
+
 ## The menu
 
 - **Run a program** restarts it with a `.neo` or `.bas` file, and makes the file's directory the current one, so that it finds the rest of its files.
