@@ -61,7 +61,7 @@ jobs:
         run: LD_LIBRARY_PATH="$HOME/sdl/lib" python3 source/tests/basic/run_tests.py
       - name: Put it together
         run: |
-          mkdir -p out && cp build/neo LICENSE NOTICE documents/*.md out/
+          mkdir -p out && cp build/neo LICENSE NOTICE documents/*.md out/ && cp -r examples out/
           cp -L ~/sdl/lib/libSDL3.so.0 out/
           patchelf --set-rpath '$ORIGIN' out/neo
           out/neo --help
@@ -79,7 +79,7 @@ jobs:
       - name: Build
         run: |
           make -C source/neo windows
-          cp LICENSE NOTICE documents/*.md build/windows/
+          cp -r LICENSE NOTICE examples documents/*.md build/windows/
       - uses: actions/upload-artifact@v7
         with: { name: neo-windows, path: build/windows, if-no-files-found: error }
 
@@ -112,7 +112,7 @@ jobs:
         run: |
           pip install -q platformio==6.2.0
           make -C source/neo compile
-          mkdir -p out && cp LICENSE NOTICE documents/*.md out/
+          mkdir -p out && cp -r LICENSE NOTICE examples documents/*.md out/
           cp source/neo/build/board/p4/firmware.factory.bin out/neo-board.bin
       - uses: actions/upload-artifact@v7
         with: { name: neo-board, path: out, if-no-files-found: error }
@@ -130,7 +130,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mv neo-windows neo && zip -qr neo-windows.zip neo
-          (cd neo-board && zip -q ../neo-board.zip *)
+          (cd neo-board && zip -qr ../neo-board.zip *)
           gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
             --notes "Everything it needs is in it. The board : esptool write-flash 0 neo-board.bin, as install.md says" \
-            neo-linux/neo-linux.tar.gz neo-windows.zip neo-board.zip neo-board/*
+            neo-linux/neo-linux.tar.gz neo-windows.zip neo-board.zip $(find neo-board -maxdepth 1 -type f)

@@ -8,6 +8,8 @@ It is under the MIT License, which is in LICENSE. It has parts by others, under 
     The Neo6502 firmware (components/firmware), with its BASIC and kernel, by Paul Robson and others, MIT License. Those
     who helped are in what BASIC's WHO shows, and in its files. The font of the menu and debugger is from it.
 
+    The games and other programs in examples, from the Neo6502 firmware, by Paul Robson and others, MIT License.
+
     usbkey.c, by Veselin Sladkov and Paul Robson : the board only.
 
     SDL3, by Sam Lantinga and others, zlib License : the PC versions only, beside the program.
