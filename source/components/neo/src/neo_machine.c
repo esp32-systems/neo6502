@@ -49,10 +49,11 @@ static inline __attribute__((always_inline)) void _Write(uint16_t a,uint8_t d) {
 #define EXECUTE(n)      DBGExecute(n)
 static uint8_t _Peek(uint16_t address) { return cpuMemory[address]; }
 static void _DebuggerLines(int line,char *buffer) {
-    if (line == 1) sprintf(buffer,"API %02X:%02X",cpuMemory[NEO_API],cpuMemory[NEO_API + 1]);
-    if (line == 3) sprintf(buffer,"ERR %02X",cpuMemory[NEO_API + 2]);
-    if (line == 4) for (int i = 0;i < 4;i++) sprintf(buffer + i * 3,"%02X ",cpuMemory[NEO_API + 4 + i]);
-    if (line == 5) for (int i = 0;i < 4;i++) sprintf(buffer + i * 3,"%02X ",cpuMemory[NEO_API + 8 + i]);
+    const uint8_t *api = cpuMemory + NEO_API;
+    if (line == 1) sprintf(buffer,"API\t%02X:%02X",api[0],api[1]);
+    if (line == 3) sprintf(buffer,"ERR\t%02X",api[2]);
+    if (line == 4) sprintf(buffer,"PAR\t%02X %02X %02X %02X",api[4],api[5],api[6],api[7]);
+    if (line == 5) sprintf(buffer,"\t%02X %02X %02X %02X",api[8],api[9],api[10],api[11]);
 }
 void NEOSetIdle(void (*idle)(void)) { DBGSetMachine(_Peek,_DebuggerLines,NEOReset);DBGSetIdle(idle); }
 #else
@@ -125,6 +126,9 @@ bool NEOInitialise(void) {
 }
 
 void KEEPINRAM(NEORunFrame)(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     static int part = 0;                                                            // A frame isn't a whole number of cycles.
     rate = turbo ? turboRate : 1;
     KEYUpdate();

@@ -51,6 +51,20 @@ It is a PC's keyboard, so all of them are where they are. These are the emulator
 
 Escape stops a BASIC program. The number pad is the numbers. The mouse is the Neo's mouse, and up to four gamepads are its gamepads.
 
+## The debugger
+
+| | |
+| --- | --- |
+| Scroll Lock | Stop, and run again |
+| F5, Escape | Run |
+| F7, F8 | One instruction, or over a call |
+| F9 | A breakpoint at the top line, or none |
+| F2 | Back to where it is |
+| F1 | Restart |
+| 0-9, A-F | The code's address. With Shift, the memory's |
+| Up, Down | The memory, a screenful back or on |
+| Tab, held | The picture |
+
 ## The UEXT connector
 
 **On the board** it is wired as the Neo6502's is, at 3.3V : 1 is 3.3V, 2 ground, 3 and 4 the serial port (sends, receives), 5 and 6 I2C (clock, data), 7 to 10 SPI (in, out, clock, select). Each can be an input or output instead, by its number, as on a Neo6502. Only pin 8 can be an analogue input.
@@ -64,3 +78,11 @@ Escape stops a BASIC program. The number pad is the numbers. The mouse is the Ne
 - **CPU** : "Turbo" gives the 65C02 all the time there is, about 31MHz on the board. The clock, the sound and the frames stay as they were.
 
 What you choose is kept in `neo6502.cfg`, beside its files.
+
+## Controlling it from the PC
+
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+
+```
+control.py shot   save the display, as shot.png
+```
