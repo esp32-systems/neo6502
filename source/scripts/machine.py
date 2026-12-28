@@ -26,6 +26,6 @@ FLAGS = ("P","NV-BDIZC")
 JOYSTICK = { "left":1,"right":2,"up":4,"down":8,"a":16,"b":32,"x":64,"y":128 }
 PLAYERS = { "1":"0","2":"1","3":"2","4":"3" }
 START_WORD = "LOAD"
-START_DIRECTORY = "/"
+START_DIRECTORY = "/neo6502"
 LOAD_AT = None
 TYPING = (2,0)
