@@ -1,5 +1,9 @@
 # Changes, newest first
 
+## 28th December 2026 : version 1.4
+
+- **`control.py` can say where a system's ROMs go on the SD card**, as they are now in `/<project>/system`. This one has none, so the emulator itself hasn't changed.
+
 ## 28th December 2026 : version 1.3
 
 - **Shift-Pause goes to the launcher's menu**, and so does Ctrl-Alt-AltGr with Shift, on a board that has the launcher.
