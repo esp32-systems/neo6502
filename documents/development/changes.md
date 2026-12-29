@@ -1,13 +1,11 @@
 # Changes, newest first
 
-## Since version 1.4
+## 29th December 2026 : version 1.4
 
 - **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
-
-## 28th December 2026 : version 1.4
-
-- **`control.py` can say where a system's ROMs go on the SD card**, as they are now in `/<project>/system`. This one has none, so the emulator itself hasn't changed.
+- **`control.py` can say where a system's ROMs go on the SD card**, as they are now in `/systems/roms/<project>`. This one has none, so the emulator itself hasn't changed.
 - **The menu's lists start in `/neo6502`**, if it is there and nothing has been chosen yet, and not at the top of the card.
+- **The lists of files show everything.** What can't be used here is grey, after the rest.
 
 ## 28th December 2026 : version 1.3
 
