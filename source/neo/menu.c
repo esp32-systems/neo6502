@@ -91,7 +91,7 @@ static bool drawBox = true;                                                     
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/neo6502",&info) >= 0 && info.isDirectory) strcpy(directory,"/neo6502");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/neo6502",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/neo6502");
 }
 
 static void _Open(void);
@@ -163,7 +163,7 @@ static const ITEM items[] = {
 #ifdef RUNTIME
 #define TOP             "/"
 #else
-#define TOP             "/neo6502"                                                  // A program can't see the rest of the card.
+#define TOP             "/software/neo6502"                                         // A program can't see the rest of the card.
 #endif
 
 static int _Compare(const void *a,const void *b) {

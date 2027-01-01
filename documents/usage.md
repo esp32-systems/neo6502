@@ -26,9 +26,9 @@ It needs a C and C++ compiler, CMake and SDL3. `build/neo --help` lists the opti
 
 ## Its files
 
-A Neo6502 has a USB key. Here it is the directory `/neo6502` on the board's SD card, or the PC's storage, which is the directory that it was started in. A program can't see or change anything outside it.
+A Neo6502 has a USB key. Here it is the directory `/software/neo6502` on the board's SD card, or the PC's storage, which is the directory that it was started in. A program can't see or change anything outside it.
 
-`examples` has the Neo6502's own programs, by Paul Robson and others. Copy what is in one of its directories to `/neo6502`, or on the PC add `-storage examples/games` and the like :
+`examples` has the Neo6502's own programs, by Paul Robson and others. Copy what is in one of its directories to `/software/neo6502`, or on the PC add `-storage examples/games` and the like :
 
 - `games` : Asteroids, Atic Atac, Breakout, Frogger, Galaxians, Invaders, Number Grab and Squash. `run "frogger.bas"`.
 - `demos`, and `basic`, which shows how things are done in BASIC.
