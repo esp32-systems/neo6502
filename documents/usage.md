@@ -13,6 +13,8 @@ It needs a C and C++ compiler, CMake and SDL3. `build/neo --help` lists the opti
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-load <file>` | A program from the PC : a `.neo` file, or BASIC's |
 | `-run <path>` | One on the storage |
 | `-keyboard <country>` | `us`, `gb`, `ch`, `de`, `fi`, `fr`, `it` or `sw` |
