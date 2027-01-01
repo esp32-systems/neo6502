@@ -178,7 +178,7 @@ int UEXTSPIWriteBlock(uint8_t *data,size_t size) { return PINWriteSPI(data,size)
 #ifdef RUNTIME
 #define ROOT            ""
 #else
-#define ROOT            "/neo6502"                                                  // The rest of the card is for other things.
+#define ROOT            "/software/neo6502"                                         // The rest of the card is for other things.
 #endif
 #define COPY_SIZE       (16384)
 
