@@ -64,8 +64,10 @@ jobs:
         run: |
           mkdir -p out && cp build/neo LICENSE NOTICE documents/*.md out/ && cp -r examples out/
           cp -L ~/sdl/lib/libSDL3.so.0 out/
+          cp source/shared/scripts/control.py source/scripts/machine.py out/
           patchelf --set-rpath '$ORIGIN' out/neo
           out/neo --help
+          python3 -B out/control.py -h >/dev/null
           tar czf neo-linux.tar.gz --transform 's,^out,neo,' out
       - uses: actions/upload-artifact@v7
         with: { name: neo-linux, path: neo-linux.tar.gz, if-no-files-found: error }
@@ -82,6 +84,7 @@ jobs:
         run: |
           make -C source/neo windows
           cp -r LICENSE NOTICE examples documents/*.md build/windows/
+          cp source/shared/scripts/control.py source/scripts/machine.py build/windows/
       - uses: actions/upload-artifact@v7
         with: { name: neo-windows, path: build/windows, if-no-files-found: error }
 
@@ -95,7 +98,7 @@ jobs:
       - name: It runs
         shell: bash
         run: |
-          cd neo && ./neo.exe --help
+          cd neo && ./neo.exe --help && python -X utf8 -B control.py -h >/dev/null
           mkdir card && ./neo.exe -storage card -headless -speed 0 -frames 300 -type 'open output 1,"hello.txt":print #1,"yes":close 1\n' >log.txt 2>&1 || true
           cat log.txt && grep yes card/hello.txt
 
